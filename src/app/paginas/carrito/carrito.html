@@ -1,0 +1,100 @@
+<section class="da-section da-section-cream">
+  <div class="container">
+    <h1 class="da-page-title">Servicio de <span>Delivery</span></h1>
+    <hr class="da-divider">
+
+    <div class="row g-4 justify-content-center">
+
+      <!-- Carrito -->
+      <div class="col-lg-5">
+        <div class="da-form-section h-100">
+          <h2 class="da-form-title">
+            <i class="fa-solid fa-cart-shopping me-2" style="font-size:1.2rem; color:var(--rose);"></i>
+            Carrito de Pedido
+          </h2>
+
+          @if (items().length === 0) {
+            <ul class="list-unstyled mb-0">
+              <li class="da-carrito-empty">El carrito está vacío. Agrega productos desde el menú.</li>
+            </ul>
+          } @else {
+            <ul class="list-unstyled mb-0 da-carrito-lista">
+              @for (item of items(); track item.id_producto) {
+                <li class="da-carrito-item d-flex align-items-center gap-3">
+                  <img [src]="item.imagen_url" [alt]="item.nombre" class="da-carrito-item-img">
+                  <div class="flex-grow-1">
+                    <p class="da-carrito-item-nombre mb-1">{{ item.nombre }}</p>
+                    <p class="da-carrito-item-precio mb-0">S/ {{ item.precio | number:'1.2-2' }}</p>
+                  </div>
+                  <div class="d-flex align-items-center gap-2 da-carrito-cantidad">
+                    <button type="button" class="da-qty-btn" (click)="decrementar(item.id_producto)" aria-label="Quitar una unidad">−</button>
+                    <span>{{ item.cantidad }}</span>
+                    <button type="button" class="da-qty-btn" (click)="incrementar(item.id_producto)" aria-label="Agregar una unidad">+</button>
+                  </div>
+                  <button type="button" class="da-carrito-item-quitar" (click)="quitar(item.id_producto, item.nombre)" aria-label="Eliminar producto">
+                    <i class="fas fa-times"></i>
+                  </button>
+                </li>
+              }
+            </ul>
+          }
+
+          <div class="da-carrito-total d-flex justify-content-between">
+            <span>Total</span>
+            <span>S/ {{ total() | number:'1.2-2' }}</span>
+          </div>
+          <button class="da-btn-danger" (click)="vaciarCarrito()" [disabled]="items().length === 0">
+            <i class="fas fa-trash-alt me-2"></i>Vaciar Carrito
+          </button>
+        </div>
+      </div>
+
+      <!-- Formulario -->
+      <div class="col-lg-5">
+        <div class="da-form-section">
+          <h2 class="da-form-title">
+            <i class="fas fa-motorcycle me-2" style="font-size:1.2rem; color:var(--rose);"></i>
+            Datos de Entrega
+          </h2>
+
+          @if (!estaLogueado()) {
+            <div class="da-carrito-login-aviso text-center">
+              <i class="fas fa-user-lock mb-3" style="font-size:2rem; color:var(--rose);"></i>
+              <p class="mb-3">Debes iniciar sesión para confirmar tu pedido. Así usamos tus datos guardados y evitamos errores en la entrega.</p>
+              <a routerLink="/iniciar-sesion" class="da-btn-primary d-block text-center">Iniciar Sesión</a>
+            </div>
+          } @else {
+            <form #entregaForm="ngForm" (ngSubmit)="confirmarPedido(entregaForm)">
+              <div class="mb-3">
+                <label class="da-form-label">Nombre Completo</label>
+                <input type="text" class="form-control da-form-control" [value]="cliente()?.nombre" readonly disabled>
+              </div>
+
+              <div class="mb-3">
+                <label class="da-form-label">Dirección de Entrega</label>
+                <input type="text" class="form-control da-form-control" [value]="cliente()?.direccion" readonly disabled>
+              </div>
+
+              <div class="mb-3">
+                <label class="da-form-label">Teléfono / Celular</label>
+                <input type="text" class="form-control da-form-control" [value]="cliente()?.telefono" readonly disabled>
+              </div>
+
+              <div class="mb-4">
+                <label for="order_details" class="da-form-label">Detalles del Pedido</label>
+                <textarea class="form-control da-form-control" id="order_details" name="order_details" rows="4"
+                  placeholder="Indica sabores, tamaños, dedicatoria, hora preferida de entrega..."
+                  [(ngModel)]="detalles" required></textarea>
+              </div>
+
+              <button type="submit" class="da-btn-primary w-100" [disabled]="enviando">
+                <i class="fas fa-check-circle me-2"></i>Confirmar Pedido
+              </button>
+            </form>
+          }
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

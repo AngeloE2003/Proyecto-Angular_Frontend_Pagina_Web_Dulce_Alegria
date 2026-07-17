@@ -1,0 +1,116 @@
+<!-- Hero Carousel -->
+<section class="da-hero">
+  <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+    </div>
+    <div class="carousel-inner">
+      <div class="carousel-item active" data-bs-interval="4000">
+        <img src="img/Tortas.jpg" class="d-block w-100" alt="Tortas Dulce Alegría">
+      </div>
+      <div class="carousel-item" data-bs-interval="4000">
+        <img src="img/muffins2.jpg" class="d-block w-100" alt="Muffins">
+      </div>
+      <div class="carousel-item" data-bs-interval="4000">
+        <img src="img/trufas2.jpg" class="d-block w-100" alt="Trufas">
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+  <div class="da-hero-caption">
+    <p class="da-hero-eyebrow">Pastelería Artesanal · Lima, Perú</p>
+    <h1 class="da-hero-title"><em>Dulce Alegría</em></h1>
+    <div class="d-flex gap-3 flex-wrap justify-content-center">
+      <a routerLink="/pasteles" class="btn da-btn-primary">Ver Pasteles</a>
+      <a href="#promociones" class="btn da-btn-outline">Promociones</a>
+    </div>
+  </div>
+</section>
+
+<!-- Categorías rápidas -->
+<section class="da-section da-section-white">
+  <div class="container">
+    <div class="row g-4 text-center">
+      <div class="col-md-4">
+        <a routerLink="/pasteles" style="text-decoration:none; color:inherit">
+          <div style="padding:2rem; border:1px solid var(--border-light); transition:box-shadow 0.3s;" class="h-100 da-card-hover">
+            <i class="fas fa-birthday-cake" style="font-size:2.5rem; color:var(--rose); margin-bottom:1rem;"></i>
+            <h4 style="font-family:'Playfair Display',serif; font-size:1.2rem; margin-bottom:0.5rem;">Pasteles</h4>
+            <p style="font-size:0.85rem; color:var(--text-muted);">Tortas artesanales para cada ocasión especial</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-4">
+        <a routerLink="/postres" style="text-decoration:none; color:inherit">
+          <div style="padding:2rem; border:1px solid var(--border-light); transition:box-shadow 0.3s;" class="h-100">
+            <i class="fas fa-ice-cream" style="font-size:2.5rem; color:var(--gold); margin-bottom:1rem;"></i>
+            <h4 style="font-family:'Playfair Display',serif; font-size:1.2rem; margin-bottom:0.5rem;">Postres</h4>
+            <p style="font-size:0.85rem; color:var(--text-muted);">Alfajores, piononos y mucho más</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-4">
+        <a routerLink="/bocaditos" style="text-decoration:none; color:inherit">
+          <div style="padding:2rem; border:1px solid var(--border-light); transition:box-shadow 0.3s;" class="h-100">
+            <i class="fas fa-cookie-bite" style="font-size:2.5rem; color:var(--brown-mid); margin-bottom:1rem;"></i>
+            <h4 style="font-family:'Playfair Display',serif; font-size:1.2rem; margin-bottom:0.5rem;">Bocaditos</h4>
+            <p style="font-size:0.85rem; color:var(--text-muted);">Cupcakes, trufas, muffins y donas</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Promociones -->
+<section class="da-section da-section-cream" id="promociones">
+  <div class="container">
+    <h2 class="da-page-title">Promociones <span>Especiales</span></h2>
+    <hr class="da-divider">
+
+    <div class="row g-4">
+
+      @for (promo of promociones(); track promo.id_producto) {
+        <div class="col-lg-4 col-md-6">
+          <div class="da-card">
+            <img [src]="promo.imagen_url" class="da-card-img" [alt]="promo.nombre">
+            
+            <div class="da-card-body">
+              <h3 class="da-card-title">{{ promo.nombre }}</h3>
+              <p class="da-card-text">{{ promo.descripcion }}</p>
+              
+              <p class="da-card-price">S/ {{ promo.precio | number:'1.2-2' }}</p>
+              
+              <button type="button" class="da-btn-order d-block text-center w-100 border-1" (click)="agregarAlCarrito(promo)">Ordenar Ahora</button>
+            </div>
+          </div>
+        </div>
+      } @empty {
+        <div class="col-12 text-center py-5">
+          @if (error) {
+            <p class="text-danger"><i class="fas fa-exclamation-triangle me-2"></i> {{ error }}</p>
+          } @else {
+            <p class="text-muted"><i class="fas fa-info-circle me-2"></i> Actualmente no hay promociones disponibles. ¡Vuelve pronto!</p>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Banner CTA -->
+<section class="da-section da-section-dark text-center">
+  <div class="container">
+    <p style="font-family:'Lato',sans-serif; font-size:11px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:var(--gold-light); margin-bottom:1.25rem;">Pedidos Especiales</p>
+    <h2 style="font-family:'Playfair Display',serif; font-size:clamp(1.8rem,4vw,2.8rem); color:#fff; margin-bottom:1.25rem;">¿Tienes una ocasión especial?</h2>
+    <p style="font-size:0.95rem; color:rgba(255,255,255,0.65); max-width:500px; margin:0 auto 2rem;">Diseñamos tortas y dulces personalizados para bodas, cumpleaños, bautizos y más. Contáctanos con anticipación.</p>
+    <a routerLink="/carrito" class="btn da-btn-primary">Hacer un Pedido</a>
+  </div>
+</section>

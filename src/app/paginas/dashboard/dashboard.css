@@ -1,0 +1,40 @@
+.dsh-btn-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid var(--border-light, #EAD9C6);
+  background: #fff;
+  color: var(--brown-mid, #6B4A2F);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 6px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.dsh-btn-icon-edit:hover {
+  background: var(--rose, #EB68A1);
+  border-color: var(--rose, #EB68A1);
+  color: #fff;
+}
+
+.dsh-btn-icon-delete:hover {
+  background: #dc3545;
+  border-color: #dc3545;
+  color: #fff;
+}
+
+.dsh-btn-icon-save {
+  background: #28a745;
+  border-color: #28a745;
+  color: #fff;
+}
+
+.dsh-btn-icon-save:hover { opacity: 0.85; }
+
+.dsh-btn-icon-cancel:hover {
+  background: #6c757d;
+  border-color: #6c757d;
+  color: #fff;
+}

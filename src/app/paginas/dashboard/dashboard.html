@@ -1,0 +1,277 @@
+<!-- Dashboard Header -->
+<div class="dsh-topbar">
+  <div class="container-fluid">
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+      <div>
+        <p class="dsh-eyebrow">Panel de Control</p>
+        <h1 class="dsh-title">Dashboard <span>Dulce Alegría</span></h1>
+      </div>
+      <div class="d-flex gap-2">
+        <a routerLink="/inicio" class="btn dsh-btn-outline">
+          <i class="fas fa-arrow-left me-2"></i>Volver a Tienda
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- KPI Cards -->
+<div class="dsh-section">
+  <div class="container-fluid">
+    @if (kpis()) {
+      <div class="row g-3">
+        
+        <div class="col-xl-3 col-md-6">
+          <div class="dsh-kpi dsh-kpi-rose">
+            <div class="dsh-kpi-icon"><i class="fas fa-shopping-bag"></i></div>
+            <div class="dsh-kpi-info">
+              <p class="dsh-kpi-label">Pedidos del Mes</p>
+              <p class="dsh-kpi-value">{{ kpis()?.pedidosMes }}</p>
+              
+              <p class="dsh-kpi-delta" [ngClass]="kpis()!.varPedidos >= 0 ? 'text-success' : 'text-danger'">
+                <i class="fas" [ngClass]="kpis()!.varPedidos >= 0 ? 'fa-arrow-up' : 'fa-arrow-down'"></i> 
+                {{ kpis()?.varPedidos | number:'1.0-1' }}% vs mes anterior
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+          <div class="dsh-kpi dsh-kpi-gold">
+            <div class="dsh-kpi-icon"><i class="fas fa-coins"></i></div>
+            <div class="dsh-kpi-info">
+              <p class="dsh-kpi-label">Ingresos del Mes</p>
+              <p class="dsh-kpi-value">S/ {{ kpis()?.ingresosMes | number:'1.2-2' }}</p>
+              
+              <p class="dsh-kpi-delta" [ngClass]="kpis()!.varIngresos >= 0 ? 'text-success' : 'text-danger'">
+                <i class="fas" [ngClass]="kpis()!.varIngresos >= 0 ? 'fa-arrow-up' : 'fa-arrow-down'"></i> 
+                {{ kpis()?.varIngresos | number:'1.0-1' }}% vs mes anterior
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+          <div class="dsh-kpi dsh-kpi-brown">
+            <div class="dsh-kpi-icon"><i class="fas fa-users"></i></div>
+            <div class="dsh-kpi-info">
+              <p class="dsh-kpi-label">Total de Clientes</p>
+              <p class="dsh-kpi-value">{{ kpis()?.clientesActivos }}</p>
+              
+              <p class="dsh-kpi-delta" [ngClass]="kpis()!.varClientes >= 0 ? 'text-success' : 'text-danger'">
+                <i class="fas" [ngClass]="kpis()!.varClientes >= 0 ? 'fa-arrow-up' : 'fa-arrow-down'"></i> 
+                {{ kpis()?.varClientes | number:'1.0-1' }}% vs mes anterior
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+          <div class="dsh-kpi dsh-kpi-sage">
+            <div class="dsh-kpi-icon"><i class="fas fa-star"></i></div>
+            <div class="dsh-kpi-info">
+              <p class="dsh-kpi-label">Producto Estrella</p>
+              <p class="dsh-kpi-value">{{ kpis()?.productoEstrella }}</p>
+              <p class="dsh-kpi-delta"><i class="fas fa-fire"></i> Top ventas este mes</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    } @else {
+      <div class="text-center p-5">Cargando indicadores...</div>
+    }
+  </div>
+</div>
+
+
+
+
+<!-- Gráfica + Categorías -->
+<div class="dsh-section pt-0">
+  <div class="container-fluid">
+    <div class="row g-3">
+
+      <div class="col-xl-8">
+        <div class="dsh-card h-100">
+          <div class="dsh-card-header">
+            <h2 class="dsh-card-title"><i class="fas fa-chart-bar me-2"></i>Ventas Mensuales (S/)</h2>
+            <span class="dsh-badge">2026</span>
+          </div>
+          <div class="dsh-chart">
+            <div class="dsh-bar-group" *ngFor="let v of resumenVentas()">
+              <div class="dsh-bar-wrap">
+                <span class="dsh-bar-value">S/ {{ v.ventas | number }}</span>
+                <div class="dsh-bar" [style.height.%]="alturaBarra(v.ventas)"></div>
+              </div>
+              <span class="dsh-bar-label">{{ v.mes }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-xl-4">
+        <div class="dsh-card h-100">
+          <div class="dsh-card-header">
+            <h2 class="dsh-card-title"><i class="fas fa-layer-group me-2"></i>Por Categoría</h2>
+          </div>
+          <div class="dsh-cat-list">
+            <div class="dsh-cat-item" *ngFor="let c of categorias()">
+              
+              <div class="dsh-cat-icon" [style.background]="c.color + '22'" [style.color]="c.color">
+                <i class="fas {{ c.icono }}"></i>
+              </div>
+              
+              <div class="dsh-cat-info">
+                <p class="dsh-cat-name">{{ c.nombre }}</p>
+                <div class="dsh-cat-bar-track">
+                  <div class="dsh-cat-bar-fill" [style.width.%]="(c.cantidad / 100) * 100" [style.background]="c.color"></div>
+                </div>
+              </div>
+              <span class="dsh-cat-count">{{ c.cantidad }}</span>
+            </div>
+          </div>
+          
+          <div class="dsh-mini-stats">
+            
+            <div class="dsh-mini-stat">
+              <i class="fas fa-box-open"></i>
+              <div>
+                <p class="dsh-mini-label">Stock Total</p>
+                <p class="dsh-mini-val">{{ kpis()?.stockTotal }} ítems</p>
+              </div>
+            </div>
+
+            <div class="dsh-mini-stat">
+              <i class="fas fa-exclamation-triangle"></i>
+              <div>
+                <p class="dsh-mini-label">Stock Bajo</p>
+                <p class="dsh-mini-val" 
+                   [style.color]="(kpis()?.stockBajo || 0) > 0 ? '#EB68A1' : '#6c757d'">
+                   {{ kpis()?.stockBajo }} productos
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Pedidos Recientes -->
+<div class="dsh-section pt-0 pb-4">
+  <div class="container-fluid">
+    <div class="dsh-card">
+      <div class="dsh-card-header">
+        <h2 class="dsh-card-title"><i class="fas fa-list-alt me-2"></i>Pedidos Recientes</h2>
+      </div>
+      
+      <div class="dsh-table-wrap" style="max-height: 350px; overflow-y: auto;">
+        <table class="dsh-table" style="width: 100%; position: relative;">
+          
+          <thead style="position: sticky; top: 0; z-index: 10; background-color: #fff; box-shadow: 0 2px 2px -1px rgba(0, 0, 0, 0.1);">
+            <tr>
+              <th>N° Pedido</th>
+              <th>Cliente</th>
+              <th>Producto</th>
+              <th>Total</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          
+          <tbody>
+            <tr *ngFor="let p of pedidosRecientes()">
+              <td><span class="dsh-order-id">#{{ p.id }}</span></td>
+              <td>{{ p.cliente }}</td>
+              
+              <td class="text-truncate" style="max-width: 200px;" title="{{ p.producto }}">
+                {{ p.producto }}
+              </td>
+              
+              <td><strong>S/ {{ p.total | number:'1.2-2' }}</strong></td>
+              <td>
+                <span class="dsh-status" [class]="'dsh-status-' + p.estado.toLowerCase()">
+                  {{ p.estado | titlecase }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      
+    </div>
+  </div>
+</div>
+
+<!-- Usuarios Registrados -->
+<div class="dsh-section pt-0 pb-4">
+  <div class="container-fluid">
+    <div class="dsh-card">
+      <div class="dsh-card-header">
+        <h2 class="dsh-card-title"><i class="fas fa-users me-2"></i>Usuarios Registrados</h2>
+      </div>
+
+      <div class="dsh-table-wrap" style="max-height: 400px; overflow-y: auto;">
+        <table class="dsh-table" style="width: 100%; position: relative;">
+
+          <thead style="position: sticky; top: 0; z-index: 10; background-color: #fff; box-shadow: 0 2px 2px -1px rgba(0, 0, 0, 0.1);">
+            <tr>
+              <th>Nombre</th>
+              <th>Correo</th>
+              <th>Teléfono</th>
+              <th>Dirección</th>
+              <th class="text-end">Acciones</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (c of clientes(); track c.id_cliente) {
+              @if (clienteEditandoId() === c.id_cliente) {
+                <!-- Fila en modo edición -->
+                <tr>
+                  <td><input class="form-control form-control-sm" [(ngModel)]="formEdicion.nombre_completo" name="nombre_{{c.id_cliente}}"></td>
+                  <td><input class="form-control form-control-sm" [(ngModel)]="formEdicion.correo" name="correo_{{c.id_cliente}}"></td>
+                  <td><input class="form-control form-control-sm" [(ngModel)]="formEdicion.telefono" name="telefono_{{c.id_cliente}}"></td>
+                  <td><input class="form-control form-control-sm" [(ngModel)]="formEdicion.direccion" name="direccion_{{c.id_cliente}}"></td>
+                  <td class="text-end">
+                    <button class="dsh-btn-icon dsh-btn-icon-save" title="Guardar" (click)="guardarEdicion(c.id_cliente!)">
+                      <i class="fas fa-check"></i>
+                    </button>
+                    <button class="dsh-btn-icon dsh-btn-icon-cancel" title="Cancelar" (click)="cancelarEdicion()">
+                      <i class="fas fa-times"></i>
+                    </button>
+                  </td>
+                </tr>
+              } @else {
+                <!-- Fila normal -->
+                <tr>
+                  <td>{{ c.nombre_completo }}</td>
+                  <td>{{ c.correo }}</td>
+                  <td>{{ c.telefono }}</td>
+                  <td class="text-truncate" style="max-width: 220px;" title="{{ c.direccion }}">{{ c.direccion }}</td>
+                  <td class="text-end">
+                    <button class="dsh-btn-icon dsh-btn-icon-edit" title="Editar" (click)="iniciarEdicion(c)">
+                      <i class="fas fa-pen"></i>
+                    </button>
+                    <button class="dsh-btn-icon dsh-btn-icon-delete" title="Eliminar" (click)="eliminarCliente(c)">
+                      <i class="fas fa-trash-alt"></i>
+                    </button>
+                  </td>
+                </tr>
+              }
+            } @empty {
+              <tr>
+                <td colspan="5" class="text-center text-muted py-3">No hay usuarios registrados todavía.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</div>
+

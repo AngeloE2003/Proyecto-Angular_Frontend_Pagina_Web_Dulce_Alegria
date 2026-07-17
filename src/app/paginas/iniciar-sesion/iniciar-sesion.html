@@ -1,0 +1,51 @@
+<div class="da-auth-wrapper">
+  <div class="container">
+    <div class="row justify-content-center align-items-center g-5">
+
+      <!-- Logo -->
+      <div class="col-md-5 text-center">
+        <div class="da-auth-logo">
+          <img src="img/logo.png" alt="Dulce Alegría" style="max-width:200px;">
+        </div>
+        <h2 style="font-family:'Playfair Display',serif; font-size:1.5rem; color:var(--brown-dark); margin-bottom:0.5rem;">Bienvenido de vuelta</h2>
+        <p style="font-size:0.85rem; color:var(--text-muted);">Accede a tu cuenta para gestionar tus pedidos y preferencias.</p>
+      </div>
+
+      <!-- Form -->
+      <div class="col-md-5">
+        <div class="da-form-section">
+          <h2 class="da-form-title">Iniciar Sesión</h2>
+          <form (ngSubmit)="onLogin()">
+            <div class="mb-3">
+              <label for="email" class="da-form-label">Correo Electrónico</label>
+              <input type="email" class="form-control da-form-control" id="email" 
+                     name="correo" [(ngModel)]="correo" placeholder="correo@ejemplo.com" required>
+            </div>
+            <div class="mb-4">
+              <label for="password" class="da-form-label">Contraseña</label>
+              <input type="password" class="form-control da-form-control" id="password" 
+                     name="contrasena" [(ngModel)]="contrasena" placeholder="••••••••" required>
+            </div>
+            
+            @if(errorMessage) {
+              <div class="alert alert-danger py-2" role="alert">
+                {{ errorMessage }}
+              </div>
+            }
+
+            <button type="submit" class="da-btn-primary w-100 mb-3">Entrar a Mi Cuenta</button>
+          </form>
+          <div class="text-center" style="font-size:0.85rem; color:var(--text-muted);">
+            <a href="#" style="color:var(--rose); text-decoration:none;">¿Olvidaste tu contraseña?</a>
+          </div>
+          <hr style="border-color:var(--border-light); margin:1.5rem 0;">
+          <div class="text-center" style="font-size:0.85rem; color:var(--text-muted);">
+            ¿No tienes una cuenta?
+            <a routerLink="/registro" style="color:var(--brown-dark); font-weight:700; text-decoration:none; margin-left:4px;">Regístrate aquí</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

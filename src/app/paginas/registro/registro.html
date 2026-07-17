@@ -1,0 +1,114 @@
+<div class="da-auth-wrapper">
+  <div class="container">
+    <div class="row justify-content-center align-items-center g-5">
+
+      <!-- Form -->
+      <div class="col-md-6">
+        <div class="da-form-section">
+          <h2 class="da-form-title">Crear Cuenta</h2>
+
+          @if(error()){
+            <div class="alert alert-danger" role="alert">
+              {{error()}}
+            </div>
+          }
+
+          <form (ngSubmit)="registrar()" #registroForm="ngForm">
+            <div class="row g-3">
+              
+              <div class="col-md-6">
+                <label for="dni" class="da-form-label">DNI</label>
+                <input type="text" class="form-control da-form-control" id="dni" name="dni" placeholder="12345678" [(ngModel)]="cliente.dni" #dni="ngModel" minlength="8" maxlength="8" required>
+                @if(dni.invalid && dni.touched){
+                  <div class="text-danger">
+                    DNI es obligatirio
+                  </div>
+                }
+              </div>
+              
+              <div class="col-md-6">
+                <label for="telefono" class="da-form-label">Teléfono</label>
+                <input type="text" class="form-control da-form-control" id="telefono" name="telefono" placeholder="+51 9XX XXX XXX" [(ngModel)]="cliente.telefono" #telefono="ngModel" minlength="9" maxlength="9" required>
+                @if(telefono.invalid && telefono.touched){
+                  <div class="text-danger">
+                    Teléfono es obligatirio
+                  </div>
+                }
+              </div>
+              
+              <div class="col-12">
+                <label for="nombres" class="da-form-label">Nombre Completo</label>
+                <input type="text" class="form-control da-form-control" id="nombre_completo" name="nombre_completo" placeholder="Tu nombre completo" [(ngModel)]="cliente.nombre_completo" #nombrecompleto="ngModel" minlength="2" required>
+                @if(nombrecompleto.invalid && nombrecompleto.touched){
+                  <div class="text-danger">
+                    Colocar nombres y apellidos
+                  </div>
+                }
+              </div>
+              
+              <div class="col-12">
+                <label for="email" class="da-form-label">Correo Electrónico</label>
+                <input type="email" class="form-control da-form-control" id="email" name="correo" placeholder="correo@ejemplo.com" [(ngModel)]="cliente.correo" #correo="ngModel" email required>
+                @if(correo.invalid && correo.touched){
+                  <div class="text-danger">
+                    El correo es obligatirio y debe ser válido
+                  </div>
+                }
+              </div>
+              
+              <div class="col-12">
+                <label for="direccion" class="da-form-label">Dirección de Domicilio</label>
+                <input type="text" class="form-control da-form-control" id="direccion" name="direccion" placeholder="Av. Ejemplo 123, Lima" [(ngModel)]="cliente.direccion" #direccion="ngModel" minlength="6" required>
+                @if(direccion.invalid && direccion.touched){
+                  <div class="text-danger">
+                    La dirección es obligatirio y debe ser válida
+                  </div>
+                }
+              </div>
+              
+              <div class="col-12">
+                <label for="contrasena" class="da-form-label">Contraseña</label>
+                <div class="input-group">
+                  
+                  <input [type]="mostrarContrasena ? 'text' : 'password'" 
+                         class="form-control da-form-control" 
+                         id="contrasena" name="contrasena" 
+                         placeholder="Mínimo 5 caracteres" 
+                         [(ngModel)]="cliente.contrasena" #contrasena="ngModel" minlength="5" required>
+                        
+                  <button class="btn btn-outline-secondary" type="button" (click)="mostrar_ocultar()" style="border-color: var(--border-light);">
+                    <i class="fas" [ngClass]="mostrarContrasena ? 'fa-eye-slash' : 'fa-eye'"></i>
+                  </button>
+                  
+                </div>
+                @if(contrasena.invalid && contrasena.touched){
+                            <div class="text-danger">
+                              La contraseña es obligatiria y debe ser segura
+                            </div>
+                         }
+              </div>
+              
+              <div class="col-12 mt-2">
+                <button type="submit" class="da-btn-primary w-100" [disabled]="registroForm.invalid">Crear Mi Cuenta</button>
+              </div>
+              
+            </div>
+          </form>
+          <hr style="border-color:var(--border-light); margin:1.5rem 0;">
+          <div class="text-center" style="font-size:0.85rem; color:var(--text-muted);">
+            ¿Ya tienes una cuenta?
+            <a routerLink="/iniciar-sesion" style="color:var(--brown-dark); font-weight:700; text-decoration:none; margin-left:4px;">Inicia sesión</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Logo -->
+      <div class="col-md-4 text-center d-none d-md-block">
+        <img src="img/logo.png" alt="Dulce Alegría" style="max-width:180px; margin-bottom:1.5rem;">
+        <h2 style="font-family:'Playfair Display',serif; font-size:1.4rem; color:var(--brown-dark); margin-bottom:0.5rem;">Únete a nuestra comunidad</h2>
+        <p style="font-size:0.85rem; color:var(--text-muted);">Recibe ofertas exclusivas, accede a tu historial de pedidos y mucho más.</p>
+      </div>
+
+    </div>
+  </div>
+</div>

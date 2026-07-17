@@ -1,0 +1,132 @@
+<nav class="navbar navbar-expand-lg da-navbar">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/inicio">
+      <img src="img/logo.png" alt="Dulce Alegría">
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+      data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Menú">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/inicio">Inicio</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/pasteles">Pasteles</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/postres">Postres</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/bocaditos">Bocaditos</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#footer">Contacto</a>
+        </li>
+
+        @if (authService.hasRole("ROLE_ADMIN")) {
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/dashboard" style="color:var(--gold) !important;">
+              <i class="fas fa-chart-line me-1"></i>Dashboard
+            </a>
+          </li>
+        }
+      </ul>
+
+      <div class="d-flex align-items-center gap-2">
+        <div class="nav-item dropdown">
+          <a class="nav-link" style="cursor:pointer" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fas fa-user" style="font-size:15px; color:var(--brown-mid)"></i>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            @if (authService.isLoggedIn()) {
+              <li><a class="dropdown-item" style="cursor:pointer; color: red;" (click)="cerrarSesion()">Cerrar Sesión</a></li>
+            } @else {
+              <li><a class="dropdown-item" routerLink="/iniciar-sesion">Iniciar Sesión</a></li>
+              <li><a class="dropdown-item" routerLink="/registro">Crear Cuenta</a></li>
+            }
+          </ul>
+        </div>
+        <a class="da-cart-icon" routerLink="/carrito" title="Carrito">
+          <i class="fa-solid fa-cart-shopping"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="da-strip">
+  Envíos a domicilio en Lima  ·  Pedidos personalizados  ·  Llámanos: +51 987 654 321
+</div>
+
+<!-- Toast de notificaciones (ej. producto agregado al carrito) -->
+@if (toast.mensaje(); as mensaje) {
+  <div class="da-toast" role="status" aria-live="polite">
+    <i class="fas fa-check-circle me-2"></i>{{ mensaje }}
+  </div>
+}
+
+<router-outlet></router-outlet>
+
+<footer class="da-footer" id="footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-12">
+        <h5>Dulce Alegría</h5>
+        <p class="mb-4" style="font-style:italic; font-size:0.9rem; line-height:1.9;">
+          "Cada dulce que sale de nuestra cocina lleva amor, tradición y la promesa de hacer
+          de tu momento algo inolvidable."
+        </p>
+        <div class="d-flex gap-2">
+          <a href="#footer" class="da-social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#footer" class="da-social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#footer" class="da-social-btn" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          <a href="#footer" class="da-social-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <div class="col-lg-2 col-md-4 col-sm-6">
+        <h5>Tienda</h5>
+        <ul class="list-unstyled">
+          <li><a routerLink="/pasteles">Pasteles</a></li>
+          <li><a routerLink="/postres">Postres</a></li>
+          <li><a routerLink="/bocaditos">Bocaditos</a></li>
+          <li><a routerLink="/carrito">Delivery</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-3 col-md-4 col-sm-6">
+        <h5>Encuéntranos</h5>
+        <div class="map-frame" style="border-radius:2px; overflow:hidden;">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d975.216938717923!2d-77.03439173038214!3d-12.121199688051727!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTLCsDA3JzE2LjMiUyA3N8KwMDInMDEuNSJX!5e0!3m2!1ses!2spe!4v1717560423430!5m2!1ses!2spe"
+            width="100%" height="160" style="border:0; display:block;" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-4 col-sm-12">
+        <h5>Métodos de Pago</h5>
+        <div class="d-flex flex-wrap gap-2 align-items-center mb-4">
+          <img src="img/visaicon.png" class="da-payment-icon" alt="Visa">
+          <img src="img/mastercardicon.png" class="da-payment-icon" alt="Mastercard">
+          <img src="img/amexpicon.png" class="da-payment-icon" alt="Amex">
+          <img src="img/pageficon.png" class="da-payment-icon" alt="PagoEfectivo">
+        </div>
+        <h5>Libro de Reclamaciones</h5>
+        <img src="img/librec.png" alt="Libro de reclamaciones" style="height:50px; width:auto; opacity:0.75;">
+      </div>
+    </div>
+
+    <hr class="da-footer-divider">
+    <div class="d-flex flex-wrap justify-content-between align-items-center">
+      <p class="da-footer-copy mb-0">© 2026 Dulce Alegría. Todos los derechos reservados.</p>
+      <p class="da-footer-copy mb-0">Hecho con <i class="fas fa-heart" style="color:var(--rose); font-size:11px;"></i> en Lima, Perú</p>
+    </div>
+  </div>
+</footer>
+
+<a href="#footer" class="da-float-wa" aria-label="WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>

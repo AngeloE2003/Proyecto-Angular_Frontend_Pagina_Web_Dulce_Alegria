@@ -1,0 +1,41 @@
+<section class="da-section da-section-cream">
+  <div class="container">
+    <h1 class="da-page-title">Nuestros <span>Bocaditos</span></h1>
+    <hr class="da-divider">
+    <div class="row g-4">
+
+
+      @for (bocadito of bocaditos(); track bocadito.id_producto) {
+        <div class="col-lg-4 col-md-6">
+
+          <div class="da-card h-100 d-flex flex-column">
+            
+            <img [src]="bocadito.imagen_url" class="da-card-img" [alt]="bocadito.nombre">
+            
+
+            <div class="da-card-body d-flex flex-column flex-grow-1">
+              <h3 class="da-card-title">{{ bocadito.nombre }}</h3>
+              <p class="da-card-text flex-grow-1">{{ bocadito.descripcion }}</p>
+
+              <div class="mt-auto">
+                <p class="da-card-price">S/ {{ bocadito.precio | number:'1.2-2' }}</p>
+                <button type="button" class="da-btn-order d-block text-center w-100 border-1" (click)="agregarAlCarrito(bocadito)">Ordenar Ahora</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      }@empty {
+
+        <div class="col-12 text-center py-5">
+          @if (error) {
+            <p class="text-danger"><i class="fas fa-exclamation-triangle me-2"></i> {{ error }}</p>
+          } @else {
+            <p class="text-muted"><i class="fas fa-info-circle me-2"></i> Actualmente no hay bocaditos disponibles en el catálogo.</p>
+          }
+        </div>
+      }
+
+    </div>
+  </div>
+</section>
