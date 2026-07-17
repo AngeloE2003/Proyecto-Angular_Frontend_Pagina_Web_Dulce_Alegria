@@ -1,59 +1,37 @@
-# ProyectoFinalGrupo6
+Dulce Alegría - Frontend
+Frontend del proyecto de e-commerce para la pastelería Dulce Alegría, desarrollado con Angular 21.
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.3.
+Descripción
+Esta aplicación web ofrece una experiencia de tienda en línea con:
 
-## Development server
+Catálogo de productos: pasteles, bocaditos, postres y más.
+Página de inicio y navegación por categorías.
+Carrito de compras para seleccionar y revisar pedidos.
+Inicio de sesión y registro de usuarios.
+Consumo de API REST para mostrar productos, categorías y pedidos.
+Diseño responsivo y orientado al comercio electrónico.
+Requisitos
+Node.js 20+ (o compatible con npm 11.9.0)
+Angular CLI
+Instalación
+En la carpeta del proyecto, ejecuta:
 
-To start a local development server, run:
+Ejecución en desarrollo
+Para iniciar el servidor local:
 
-```bash
-ng serve
-```
+Abre http://localhost:4200/ en el navegador.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Compilar el proyecto
+Para crear una versión lista para producción:
 
-## Code scaffolding
+Los archivos compilados se generan en la carpeta dist/.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Pruebas
+Para ejecutar pruebas unitarias con Vitest:
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Estructura principal
+app contiene los componentes, páginas, servicios y rutas.
+paginas agrupa las vistas principales como inicio, carrito, pasteles, postres, bocaditos, dashboard, registro e iniciar-sesion.
+services contiene la lógica de conexión con la API y gestión del carrito, autenticación y datos.
+Nota
+Este repositorio contiene únicamente el frontend. El backend se maneja en un proyecto separado.
